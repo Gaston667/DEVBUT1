@@ -26,6 +26,8 @@ int main(int argc, char const *argv[])
 			p = (p == &min) ? &maj : &min;
 			putchar(*p);
 		}
+		
+		// Ce code affiche les lettres de l'alphabet en alternant les miniscule et les majuscule: aBcD....Z
 	*/
 
 	//Mort Vivant
@@ -48,8 +50,14 @@ int main(int argc, char const *argv[])
 	//Conversion 
 		long int n = 4614256656552045848L;
 		double* p = (double*) &n;
+		// on roujoute cette ligne pour multiplier les bit de pi par 
+		// 2 mais en utilisant le type double pas le type Long int 
+		double tow_p = *p * 2;
+
 		printf("pi = %f\n", *p);
-		printf("%d\n", n);
+		printf("2pi = %f\n", tow_p);
+
+	
 
 	return 0;
 }
