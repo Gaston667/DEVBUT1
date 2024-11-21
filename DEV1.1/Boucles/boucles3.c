@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 int main(int argc, char const *argv[])
-{
+{/*
 	//1. Sapin													
 	// ----
 	// ----
@@ -37,19 +37,19 @@ int main(int argc, char const *argv[])
 		
 		printf("\n");
 	}
+*/
+	
 
 
-
-
-	/*
+	
 	int hauteur = 0;
 	char type;
 	while(type != 'q'){
 		printf("-------------------\nt) Triangle\n");
-		printf("c) Carré\n");
+		printf("c) Carre\n");
 		printf("q) quitter\n");
 		printf("Votre choix ? --> ");
-		scanf("%c",&type);
+		scanf("%c",&type);	
 		
 		//hauteur*2;
 
@@ -99,7 +99,7 @@ int main(int argc, char const *argv[])
 		getchar();
 	}
 	printf("Au revoir...\n");
-	*/
+	
 	return 0;
 }	
 

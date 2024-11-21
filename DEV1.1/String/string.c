@@ -38,17 +38,17 @@ int main(int argc, char const *argv[])
 	int nbrChar = 0 ;
 	printf("Taper un texte (ne ne depassant pas 200 caracteres) \n ---> ");
 	fgets(input, 200, stdin);
-	
+	printf("%s\n", input);
 	
 	//  On parcoure le texte et on compare les char avec e si égalité alors e++
-	for (int i = 0; i < 200; ++i)
+	for (int i = 0; input[i]!='\0'; ++i)
 	{
-		if (strchr("Ee",(input[i])))
+		if (input[i] == 'e' || input[i] == 'E')
 		{
 			nbrE++;
 		}
 
-		for (int e = 0; e < i; ++i)
+		for (int e = 0; e < i; ++e)
 		{
 			if(tolower(input[i]) != tolower(input[e])){
 		 		nbrChar++;
@@ -57,8 +57,8 @@ int main(int argc, char const *argv[])
 		} 
 	}
 
-	printf("le nombre de 'e' est: %d\n");
-	printf("le nombre de caracteres diffrents : %d\n");
+	printf("le nombre de 'e' est: %d\n", nbrE);
+	printf("le nombre de caracteres diffrents : %d\n", nbrChar);
 	
 
 	return 0;
