@@ -1,4 +1,4 @@
-#include <stdio.h>
+/*#include <stdio.h>
 
 int main(int argc, char const *argv[])
 {	
@@ -26,4 +26,36 @@ int main(int argc, char const *argv[])
 	}
 
 	return 0;
+}*/
+
+
+// correction 
+
+#include <stdio.h>
+
+int main() {
+    char c;
+
+    // Demander un caractère à l'utilisateur
+    printf("Entrez un caractere: ");
+    c = getchar();  // Lire un caractère de l'entrée standard
+
+    // Vérification si c'est une lettre minuscule
+    if (c >= 'a' && c <= 'z') {
+        printf("Ce caractere est une lettre minuscule\n");
+    }
+    // Vérification si c'est une lettre majuscule
+    else if (c >= 'A' && c <= 'Z') {
+        printf("Ce caractere est une lettre majuscule\n");
+    }
+    // Vérification si c'est un chiffre
+    else if (c >= '0' && c <= '9') {
+        printf("Ce caractere est un chiffre\n");
+    }
+    // Si ce n'est ni une lettre ni un chiffre, c'est un autre caractère
+    else {
+        printf("Ce caractere est un autre symbole ou caractère spécial\n");
+    }
+
+    return 0;
 }

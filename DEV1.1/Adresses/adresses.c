@@ -57,7 +57,7 @@ int main(int argc, char const *argv[])
 		printf("pi = %f\n", *p);
 		printf("2pi = %f\n", tow_p);
 
-	
+	//
 
 	return 0;
 }
