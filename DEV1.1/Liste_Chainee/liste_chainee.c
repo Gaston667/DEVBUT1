@@ -62,6 +62,7 @@ unsigned short int minmaxliste(mail* premier_mail){
 
 
 
+
 void destroy(mail* premier_mail){
 
 }
