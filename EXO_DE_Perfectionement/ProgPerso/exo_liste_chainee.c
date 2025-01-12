@@ -1,0 +1,204 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct node{
+	int data;
+	struct node* next; 
+};
+
+// Cette fonction creer un neou
+struct node* create_node(int data){
+	struct node* res;
+	struct node* new_node = malloc(sizeof(struct node));
+	new_node -> data = data;
+	new_node -> next = NULL;
+	res = new_node;
+
+	return res;
+}
+
+unsigned short int longueur(struct node *head){
+	struct node *comteur = head;
+	unsigned short int res;
+	while(comteur != NULL){
+		comteur = comteur->next;
+		res++;
+	}
+	return res;
+}
+
+
+void ajouteDebut(int data, struct node** head){
+	/* Ici on a utiliser ** parce que on doit derefere deux fois car head est un ppoiteur de pointeur ;
+	Du coup pour obtenir le contenue de my_liste qui est l'addresse du neod de tete
+	(car my liste est un pointeur qui pointe vers le neod de tete) il faut faire *head */
+	struct node* new_node = create_node(data);
+	new_node->next = *head;
+	*head = new_node;
+}
+
+void insertAtPosition(int data, struct node ** head, int position){
+	if (position < 0){
+		printf("Position Invalide.\n");
+	}
+	if(position == 0){ // si la position est egale a 0
+		ajouteDebut(data, head);
+		return;
+	}
+	// creation du node
+	struct node * new_node = create_node(data);
+	struct node * lecteur = *head;
+	int lecteur_Position = 0;
+	while(lecteur != NULL && lecteur_Position < position - 1){
+		lecteur = lecteur -> next;
+		lecteur_Position++;
+	}
+	if (lecteur == NULL){
+		printf("Position Invalide.\n");
+		free(new_node);
+		return;
+	}
+
+	new_node->next = lecteur->next;
+	lecteur->next =new_node;
+
+	
+	
+
+
+}
+
+void ajouteFin(int data, struct node** head){
+	struct node* new_node = create_node(data);
+	if(*head == NULL){
+		*head = new_node;
+		return;
+	}
+	struct node* lecteur = *head;
+	while(lecteur -> next != NULL){
+		lecteur = lecteur -> next;
+	}
+	lecteur->next = new_node;
+}
+
+
+void Affiche_liste(struct node* head){
+	struct node* lecteur = head;
+	printf("{ ");
+	while(lecteur != NULL){
+		// Pour ne pas avoir -> a la fin de laffcihage on fais ce code ci dessous;
+		// sinon les if il ne servent a rien
+		if (lecteur->next != NULL)
+		{
+			printf("%d -> ", lecteur->data);
+			
+		}else{
+			printf("%d", lecteur->data);
+
+		}
+		lecteur = lecteur->next;
+	}
+	printf(" }\n");
+}
+
+//Cette fonction detruit le premier node(maillon) de la lite
+void popDebut(struct node** head){
+	if (*head == NULL)
+	{
+		printf("Liste vide\n");
+		return;
+	}
+	struct node* ex_node = *head;
+	*head = ex_node -> next;
+	free(ex_node);
+}
+
+//Cette fonction detruit le dernier node(maillon) de la lite
+void popFin(struct node** head){
+	if (*head == NULL)
+	{
+		printf("Liste vide\n");
+		return;
+	}
+
+	if ((*head)->next == NULL)
+	{
+		free(*head);
+		*head = NULL;
+	}
+
+	struct node *lecteur = *head;
+	while(lecteur->next->next != NULL){
+		lecteur = lecteur -> next;
+	}
+	free(lecteur->next);
+	lecteur->next =NULL;
+}
+
+void popAtPosition(struct node ** head, int position){
+	if (position < 0 || *head == NULL){
+		printf("Position Invalide.\n");
+	}
+	if(position == 0){ // si la position est egale a 0
+		popDebut(head);
+		return;
+	}
+	// creation du node
+	struct node * lecteur = *head;
+	int lecteur_Position = 0;
+	while(lecteur != NULL && lecteur_Position < position - 1){
+		lecteur = lecteur -> next;
+		lecteur_Position++;
+	}
+	if (lecteur == NULL){
+		printf("Position Invalide.\n");
+		return;
+	}
+
+	struct node* ex_node = lecteur->next;
+	lecteur->next = lecteur->next->next;
+	free(ex_node);
+}
+
+
+
+
+
+int main(int argc, char const *argv[])
+{
+	// ma_liste est enfaite head dans les fonctions ci dessus.
+	// on passe l'adresse &ma_lsite car on veut modifier ma_liste et aussi manipuler
+	// le next du nouveau neod qui va prendre le neod de tete
+	// et le neod de tete(qui est ma_liste) vas prendre l'adresse de nouveau noed
+	struct node* ma_liste; 
+	ajouteDebut(3, &ma_liste); 
+	ajouteDebut(2, &ma_liste); 
+	ajouteFin(4, &ma_liste);
+	ajouteDebut(1, &ma_liste); 
+	ajouteFin(5, &ma_liste); 
+	ajouteFin(6, &ma_liste);
+	ajouteFin(7, &ma_liste);
+	ajouteDebut(0, &ma_liste); 
+	printf("La taille est: %hu\n", longueur(ma_liste)); 
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	popDebut(&ma_liste);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	popDebut(&ma_liste);
+	popDebut(&ma_liste);
+	popDebut(&ma_liste);	
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	popFin(&ma_liste);
+	popFin(&ma_liste);
+	popFin(&ma_liste);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	ajouteFin(6, &ma_liste);
+	ajouteFin(7, &ma_liste);
+	ajouteFin(8, &ma_liste);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	insertAtPosition(5,&ma_liste,1);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	popAtPosition(&ma_liste, 3);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	return 0;
+}
