@@ -28,11 +28,10 @@ void challenger(int newScore, const char newjoueur[4]){
 
 	fread(&scoreJoureur, sizeof(int), 1, flux);
 	fread(nom, sizeof(char), 3, flux);
-	//Chercher l'endroit ou placer le nouveau score 
+	//Chercher l'endroit ou placer le nouveau score et placer 
 	while(!feof(flux)){
 		if (newScore <= scoreJoureur)
 		{
-			printf("00%d %s\n", scoreJoureur, nom);
 			fread(&scoreJoureur, sizeof(int), 1, flux);
 			fread(nom, sizeof(char), 3, flux);
 
@@ -46,11 +45,8 @@ void challenger(int newScore, const char newjoueur[4]){
 		}
 	}
 
-
-
-
-
-
+	// Reecrire
+	records();
 
 }
 

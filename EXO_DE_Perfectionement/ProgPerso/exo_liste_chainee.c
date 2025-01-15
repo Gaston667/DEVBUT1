@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 struct node{
 	int data;
@@ -144,7 +145,7 @@ void popAtPosition(struct node ** head, int position){
 		popDebut(head);
 		return;
 	}
-	// creation du node
+	// creation du lesteur
 	struct node * lecteur = *head;
 	int lecteur_Position = 0;
 	while(lecteur != NULL && lecteur_Position < position - 1){
@@ -162,14 +163,92 @@ void popAtPosition(struct node ** head, int position){
 }
 
 
+void popValue(struct node ** head, int datasup){
+	if(*head == NULL){
+		printf("La liste est vide.");
+		return;
+	}
+
+	struct node * lecteur = *head;
+	struct node * precedent = NULL;
+
+	while(lecteur != NULL && lecteur -> data != datasup){
+		precedent = lecteur;
+		lecteur = lecteur -> next;
+	}
+
+	if (lecteur == NULL)
+	{
+		printf("Valeur non trouver dans la liste\n");
+		return;
+	}
+
+
+	//si le noed a sup c'est le premier noed
+	if (precedent == NULL){
+		*head = lecteur->next;
+	}else{
+		precedent->next = lecteur->next; // qui relie les noed a droite et a gauche de ce que je veux sup
+	}
+
+	free(lecteur);
+}
+
+bool rechercher_elment(struct node * head, int value){ // sur l'utilisation de bool faut inclure stdbool.h
+	if(head == NULL){
+		printf("La liste est vide.");
+		return false;
+	}
+
+	struct node * lecteur = head;
+	while(lecteur != NULL && lecteur->data != value){
+		lecteur = lecteur->next;
+	}
+
+	if (lecteur == NULL)
+	{
+		return false;
+	}else{
+		return true;
+	}
+
+
+}
+
+void insert_apres(struct node ** head, int Vcible, int data){
+	if (*head == NULL)
+	{
+		printf("La liste est vide");
+		return;
+	}
+
+	struct node *  new_node = create_node(data);
+
+	struct node * lecteur = *head;
+	while(lecteur != NULL && lecteur->data != Vcible){
+		lecteur = lecteur->next;
+	}
+
+	if (lecteur == NULL)
+	{
+		printf("Valeur non trouver dans la liste\n");
+		return;
+	}
+
+	new_node->next = lecteur->next;
+	lecteur->next = new_node;
+
+
+}
 
 
 
 int main(int argc, char const *argv[])
 {
 	// ma_liste est enfaite head dans les fonctions ci dessus.
-	// on passe l'adresse &ma_lsite car on veut modifier ma_liste et aussi manipuler
-	// le next du nouveau neod qui va prendre le neod de tete
+	// on passe l'adresse &ma_lsite (qui est enfqite l'adresse du pointeur qui contient l'adresse du neod de tete)..>
+	// <.. car on veut modifier ma_liste et aussi manipuler ...>
+	// <... le next du nouveau neod qui va prendre le neod de tete
 	// et le neod de tete(qui est ma_liste) vas prendre l'adresse de nouveau noed
 	struct node* ma_liste; 
 	ajouteDebut(3, &ma_liste); 
@@ -200,5 +279,23 @@ int main(int argc, char const *argv[])
 	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
 	popAtPosition(&ma_liste, 3);
 	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	popValue(&ma_liste,6);
+	Affiche_liste(ma_liste);// on le donne juste l'addresse du noed de tete 
+	if(rechercher_elment(ma_liste, 6)){
+		printf("pour le 6 oui\n");
+	}else{
+		printf("pour le 6 non\n");
+	}
+	if(rechercher_elment(ma_liste, 8)){
+		printf("pour le 8 oui\n");
+	}else{
+		printf("pour le 8 non\n");
+	}
+	insert_apres(&ma_liste, 5, 6);
+	Affiche_liste(ma_liste);
+	insert_apres(&ma_liste, 6, 7);
+	Affiche_liste(ma_liste);
+	insert_apres(&ma_liste, 9, 10);
+
 	return 0;
 }

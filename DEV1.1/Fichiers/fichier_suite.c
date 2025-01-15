@@ -15,17 +15,51 @@ void compteur(){
 	fclose(flux);
 }
 
-void hexadecimal(char const *argv2[]){
-	FILE* flux;
-	int Ligne;
-	int chifre-hexa;
-	flux = fopen(argv2[0] "r");
-	fread(&chifre-hexa,sizeof(int),1,flux);
-	while(!feof(flux)){
-		printf("%s\n", );
-	}
-	fclose(flux);
+void hexdump(const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (!file) {
+        perror("Erreur lors de l'ouverture du fichier");
+        exit(EXIT_FAILURE);
+    }
+
+    unsigned char buffer[16]; // Tampon pour lire 16 octets à la fois
+    size_t bytesRead;
+    unsigned long offset = 0; // Offset pour chaque ligne
+
+    while ((bytesRead = fread(buffer, 1, sizeof(buffer), file)) > 0) {
+        // Afficher l'offset en hexadécimal
+        printf("%08lx  ", offset);
+
+        // Afficher les octets en hexadécimal
+        for (size_t i = 0; i < 16; i++) {
+            if (i < bytesRead) {
+                printf("%02x ", buffer[i]);
+            } else {
+                printf("   "); // Remplir avec des espaces si moins de 16 octets lus
+            }
+
+            if (i == 7) {
+                printf(" "); // Ajouter un espace supplémentaire au milieu
+            }
+        }
+
+        // Afficher les caractères ASCII correspondants
+        printf(" |");
+        for (size_t i = 0; i < bytesRead; i++) {
+            if (buffer[i] >= 32 && buffer[i] <= 126) {
+                printf("%c", buffer[i]); // Caractère imprimable
+            } else {
+                printf("."); // Remplacer les caractères non imprimables par un point
+            }
+        }
+        printf("|\n");
+
+        offset += 16;
+    }
+
+    fclose(file);
 }
+
 
 int main(int argc, char const *argv[])
 {
@@ -34,6 +68,10 @@ int main(int argc, char const *argv[])
 	compteur();	
 
 	//Hexadécimal.
-	hexadecimal(argv[1]);
+	if (argc != 2) {
+        fprintf(stderr, "Usage: %s <filename>\n", argv[0]);
+        return 0;
+    }
+	hexdump(argv[1]);
 	return 0;
 }
