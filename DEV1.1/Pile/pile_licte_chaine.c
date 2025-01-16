@@ -164,74 +164,11 @@ void parenthese(){
 	}
 
 }
-
-void balisage(){
-
-	FILE * flux = fopen("test.html", "r");
-	struct node * la_pile = NULL;
-	char balise[20];
-	char data;
-	char * strchrc;
-
-	while(!feof(flux)){
-		// On lit le caratere
-		fread(&data,sizeof(char),1, flux);
-
-		if(data == '<')
-		{
-			int index = 0;
-			while(data != '>'){
-				fread(&balise,sizeof(char),1, flux);
-				index++;
-			}
-
-		}
-
-		//Si c une parenthe ouvrant on emplie
-		strchrc = strchr("({[", data);
-		if (strchrc != NULL)
-		{
-			push(&la_pile, data);
-		}
-
-		//Si c'est une parenthese fermante, on verifie
-		strchrc = strchr(")}]", data);
-		if (strchrc != NULL)
-		{
-			if (empty(la_pile))
-			{
-				printf("Erreur : Parenthese fermante %c sans parenthese ouvrante correspondante.\n", data);
-				fclose(flux);
-				return;
-			}
-
-			char last = pop(&la_pile);
-			if ((data == ')' && last != '(')||
-				(data == '}' && last != '{')||
-				(data == ']' && last != '[')){
-				printf("Erreur : La parenthese ouvrante %c ne correspond pas a %c.\n", data, last);
-				fclose(flux);
-				return;
-			}
-		}
-	}
-
-
-	affichePILE(la_pile);
-
-	if (empty(la_pile))
-	{
-		printf("Toutes les parentheses sont correctement ferme.\n");
-	}else{
-		printf("Erreur: parenthese ouvrante non ferme\n");
-	}
-
-}
 int main(int argc, char const *argv[])
 {
 	//Chainee_extra();
 
-	//parenthese();
+	parenthese();
 	
 	return 0;
 }

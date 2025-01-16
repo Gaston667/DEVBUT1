@@ -104,38 +104,46 @@ void Affiche_liste(struct node* head){
 }
 
 //Cette fonction detruit le premier node(maillon) de la lite
-void popDebut(struct node** head){
-	if (*head == NULL)
-	{
-		printf("Liste vide\n");
-		return;
-	}
-	struct node* ex_node = *head;
-	*head = ex_node -> next;
-	free(ex_node);
+int popDebut(struct node **head) {
+    if (*head == NULL) {
+        printf("Liste vide\n");
+        return -1; // Retourner une valeur spéciale pour indiquer une erreur
+    }
+
+    struct node *temp = *head;
+    int value = temp->data;  // Sauvegarder la valeur
+    *head = temp->next;      // Avancer la tête de la liste
+    free(temp);              // Libérer le nœud
+    return value;            // Retourner la valeur
 }
+
 
 //Cette fonction detruit le dernier node(maillon) de la lite
-void popFin(struct node** head){
-	if (*head == NULL)
-	{
-		printf("Liste vide\n");
-		return;
-	}
+int popFin(struct node **head) {
+    if (*head == NULL) {
+        printf("Liste vide\n");
+        return -1; // Retourner une valeur spéciale pour indiquer une erreur
+    }
 
-	if ((*head)->next == NULL)
-	{
-		free(*head);
-		*head = NULL;
-	}
+    if ((*head)->next == NULL) {
+        // Si la liste contient un seul nœud
+        int value = (*head)->data;
+        free(*head);
+        *head = NULL;
+        return value;
+    }
 
-	struct node *lecteur = *head;
-	while(lecteur->next->next != NULL){
-		lecteur = lecteur -> next;
-	}
-	free(lecteur->next);
-	lecteur->next =NULL;
+    struct node *current = *head;
+    while (current->next->next != NULL) {
+        current = current->next; // Aller jusqu'au penultième nœud
+    }
+
+    int value = current->next->data; // Sauvegarder la valeur du dernier nœud
+    free(current->next);             // Libérer le dernier nœud
+    current->next = NULL;            // Déconnecter le dernier nœud
+    return value;                    // Retourner la valeur
 }
+
 
 void popAtPosition(struct node ** head, int position){
 	if (position < 0 || *head == NULL){
@@ -241,6 +249,102 @@ void insert_apres(struct node ** head, int Vcible, int data){
 
 }
 
+// Permutation circulaire dans le sens direct
+void rotationDirecte(struct node **head) {
+    if (*head == NULL || (*head)->next == NULL) {
+        return;
+    }
+
+    int lastValue = popFin(head);
+    ajouteDebut(lastValue, head);
+}
+
+// Permutation circulaire dans le sens inverse
+void rotationInverse(struct node **head) {
+    if (*head == NULL || (*head)->next == NULL) {
+        return;
+    }
+
+    int firstValue = popDebut(head);
+    ajouteFin(firstValue, head);
+}
+
+// Fonction pour retirer le plus grand élément d'une liste et retourner sa valeur
+int popMax(struct node **head) {
+    if (*head == NULL) {
+        fprintf(stderr, "Liste vide\n");
+        exit(EXIT_FAILURE);
+    }
+
+    struct node *current = *head;
+    struct node *maxNode = current;
+    struct node *prev = NULL;
+    struct node *prevMax = NULL;
+
+    while (current != NULL) {
+        if (current->data > maxNode->data) {
+            prevMax = prev;
+            maxNode = current;
+        }
+        prev = current;
+        current = current->next;
+    }
+
+    // Supprimer maxNode de la liste
+    if (prevMax == NULL) {
+        // Le nœud max est le premier élément
+        *head = maxNode->next;
+    } else {
+        prevMax->next = maxNode->next;
+    }
+
+    int maxValue = maxNode->data;
+    free(maxNode);
+    return maxValue;
+}
+
+
+// Fonction pour trier une liste par sélection
+void triParSelection(struct node **head) {
+    struct node *sortedList = NULL;
+    while (*head != NULL) {
+        int maxValue = popMax(head); // Trouver et retirer le plus grand élément
+        ajouteDebut(maxValue, &sortedList); // Ajouter cet élément au début de la liste triée
+    }
+    *head = sortedList; // La liste triée devient la nouvelle liste
+}
+
+// Fonction pour créer une liste circulaire à partir d'une liste chaînée
+void creerListeCirculaire(struct node **head) {
+    if (*head == NULL) {
+        return; // Liste vide
+    }
+
+    struct node *current = *head;
+
+    // Parcourir jusqu'au dernier nœud
+    while (current->next != NULL) {
+        current = current->next;
+    }
+
+    // Relier le dernier nœud au premier pour créer une boucle
+    current->next = *head;
+}
+
+// Fonction pour afficher une liste circulaire (avec un arrêt après un cycle complet)
+void afficheCirculaire(struct node *head) {
+    if (head == NULL) {
+        printf("Liste vide\n");
+        return;
+    }
+
+    struct node *current = head;
+    do {
+        printf("%d -> ", current->data);
+        current = current->next;
+    } while (current != head);
+    printf("(boucle)\n");
+}
 
 
 int main(int argc, char const *argv[])
@@ -296,6 +400,30 @@ int main(int argc, char const *argv[])
 	insert_apres(&ma_liste, 6, 7);
 	Affiche_liste(ma_liste);
 	insert_apres(&ma_liste, 9, 10);
+
+	for (int i = 0; i < 1; i++) {
+        rotationDirecte(&ma_liste);
+    }
+    printf("Liste après rotationDirect :\n");
+	Affiche_liste(ma_liste);
+
+    for (int i = 0; i < 2; i++) {
+        rotationInverse(&ma_liste);
+    }
+    printf("Liste après rotationInverse :\n");
+	Affiche_liste(ma_liste);
+	
+	insert_apres(&ma_liste, 5, 10);
+	Affiche_liste(ma_liste);
+
+   	triParSelection(&ma_liste);
+	Affiche_liste(ma_liste);
+
+	creerListeCirculaire(&ma_liste);
+	afficheCirculaire(ma_liste);
+
+
+
 
 	return 0;
 }

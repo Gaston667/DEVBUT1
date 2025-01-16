@@ -63,11 +63,6 @@ unsigned short int minmaxliste(mail* premier_mail){
 
 
 
-void destroy(mail* premier_mail){
-
-}
-
-
 int main(int argc, char const *argv[])
 {
 	list l = creationListe();
