@@ -23,7 +23,7 @@ public class Boutons{
 
 	    // on configure l'etiquette
 	    etiquette.setHorizontalAlignment(JLabel.CENTER);
-	   etiquette.setVerticalAlignment(JLabel.CENTER);
+	   	etiquette.setVerticalAlignment(JLabel.CENTER);
 
 
 	    // on ajoute les composant dans la fenetre, au milieu
@@ -37,5 +37,5 @@ public class Boutons{
 
 	    // et on montre le resultat (on montre la fenetre avec le contenue)
 	    window.setVisible(true);
-		}
+	}
 }
