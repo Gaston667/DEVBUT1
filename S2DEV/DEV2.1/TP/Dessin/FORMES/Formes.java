@@ -1,8 +1,6 @@
 import java.awt.*;
 import javax.swing.*;
 
-import org.w3c.dom.Text;
-
 public class Formes{
     public static void main(String[] args){
         //Je cree la fenetre et je definit son layout
@@ -26,8 +24,12 @@ public class Formes{
         window.add(mon_disque_vert);
 
         //Je creer mon composant texte
-        Tex = monTexte =new Tex();
+        Tex monTexte =new Tex();
         window.add(monTexte);
+
+        // Je cree mon objet image
+        Img monImage =new Img();
+        window.add(monImage);
 
         // Je rend la fenetre visible
         window.setVisible(true);
