@@ -21,11 +21,10 @@ public class Disque extends JComponent {
         //if(this.isOpaque()){
         	// obligatoire : on repeint toute la surface avec la couleur de fond
         	//MonPinceau.setColor(Color.GREEN); // On definit la couleur du pinceau
-            //MonPinceau.fillRect(this.x,this.y,this.heigth,this.heigth);
-        //}
+            //MonPinceau.fillRect(this.x,this.y,this.heigth,this.heigth);       //}
 
         //Maintenant on dessine notre composant
         MonPinceau.setColor(Color.GREEN); // Je donne une couleur au pinceau
-        MonPinceau.fillOval(this.x,this.y,this.heigth,this.width); //Je dessine avec filloval pour le remplir
+        MonPinceau.fillOval(this.x,this.y,this.width,this.heigth); //Je dessine avec filloval pour le remplir
     }
 }
