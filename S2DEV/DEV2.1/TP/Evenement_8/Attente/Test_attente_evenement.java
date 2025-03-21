@@ -3,7 +3,7 @@ import java.awt.event.*;
 import java.awt.*;
 
 
-public class test_attente_evenement{
+public class Test_attente_evenement{
 	public static void main(String[] args) {
 		JFrame windows =new JFrame();
         

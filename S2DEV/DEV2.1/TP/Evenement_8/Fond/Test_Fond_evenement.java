@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class Test_event {
+public class Test_Fond_evenement{
     public static void main(String[] args) {
         JFrame windows =new JFrame();
         
