@@ -32,6 +32,13 @@ public class Radio extends JPanel implements ActionListener{
         jaune.addActionListener(this);
     }
 
+
+    // Vue que c'est des JRadioButton un dois les regouper
+    ButtonGroup groupeDeBouttonRadio =new ButtonGroup();
+    groupeDeBouttonRadio.add(cyan);
+    groupeDeBouttonRadio.add(magenta);
+    groupeDeBouttonRadio.add(jaune);
+
     /*
      Dans Java, l'interface ActionListener définit un contrat qui dit :
      "Toute classe qui veut écouter les actions sur des composants graphiques
@@ -40,6 +47,6 @@ public class Radio extends JPanel implements ActionListener{
 
     // On va realiser l'interface
     public void actionPerformed(ActionEvent evenement){
-        
+
     }
 }
