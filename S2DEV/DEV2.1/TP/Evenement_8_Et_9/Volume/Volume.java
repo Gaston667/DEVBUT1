@@ -11,7 +11,7 @@ public class Volume extends JPanel implements MouseWheelListener{
     // Constructeur
     public Volume(){
         super();
-        addMouseWheelListener(this);
+        this.addMouseWheelListener(this);
     }
     
     //Le peintre
