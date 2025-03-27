@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class Playlist extends JPanel implements MouseWheelListener{
+    private String[] slected;
     // Constructeur
     public Playlist(){
         super();
@@ -31,6 +32,9 @@ public class Playlist extends JPanel implements MouseWheelListener{
         musiques[18] = "Let It Be - The Beatles";
         musiques[19] = "My Heart Will Go On - Celine Dion";
 
+        // J'ai changé de layout pour que les jlabel soit colé au bord 
+        GridLayout gestionnaire = new GridLayout(20, 0);
+        this.setLayout(gestionnaire);
         //Cration des Jlabel
         for(String musique : musiques){
             JLabel m=new JLabel(musique);
@@ -38,30 +42,19 @@ public class Playlist extends JPanel implements MouseWheelListener{
         }
 
     }
-    /*
+    
     //Le peintre
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g); //permet de netoyer la zone a dessiner
-        setBackground(Color.BLACK);
-        for(int i=0; i < volume_max; i++){
-            int x = 20 + i * (10 +size_cercle);
-            int y = 10;
-            Disque disque =new Disque(x, y, size_cercle, size_cercle, i < volumeValue);
-            System.out.println(i+10);
-            disque.dessionons(g,i);
-        }
+        
     }
 
     // Pas obliger de mettre un override car on ne recri pas du code
     public void mouseWheelMoved(MouseWheelEvent evenement){
-        int nbclick = evenement.getWheelRotation(); 
-        if (nbclick < 0 && volumeValue < volume_max) {
-            volumeValue++;
-        }
-        else if (nbclick > 0 && volumeValue > 0) {
-            volumeValue--;
+        if () {
+            
         }
         repaint(); // je repaint
-    }*/
+    }
 }

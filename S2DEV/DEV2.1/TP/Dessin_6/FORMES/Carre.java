@@ -7,6 +7,7 @@ public class Carre extends JComponent{
     }
     @Override
     protected void paintComponent(Graphics pinceau){
+        super.paintComponent(pinceau);
         // obligatoire(recomander) : on crée un nouveau pinceau pour pouvoir le modifier plus tard
         // Pour ne pas melanger les pinceaux
         Graphics MonPinceau = pinceau.create();

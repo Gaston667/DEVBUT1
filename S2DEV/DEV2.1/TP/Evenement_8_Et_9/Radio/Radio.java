@@ -30,14 +30,16 @@ public class Radio extends JPanel implements ActionListener{
         JRadioButton jaune =new JRadioButton("Jaune");
         this.add(jaune);
         jaune.addActionListener(this);
+
+        // Vue que c'est des JRadioButton un dois les regouper
+        ButtonGroup groupeDeBoutton = new ButtonGroup();
+        groupeDeBoutton.add(cyan);
+        groupeDeBoutton.add(magenta);
+        groupeDeBoutton.add(jaune);
     }
 
 
-    // Vue que c'est des JRadioButton un dois les regouper
-    ButtonGroup groupeDeBouttonRadio =new ButtonGroup();
-    groupeDeBouttonRadio.add(cyan);
-    groupeDeBouttonRadio.add(magenta);
-    groupeDeBouttonRadio.add(jaune);
+    
 
     /*
      Dans Java, l'interface ActionListener définit un contrat qui dit :
@@ -46,7 +48,17 @@ public class Radio extends JPanel implements ActionListener{
     */
 
     // On va realiser l'interface
+    @Override
     public void actionPerformed(ActionEvent evenement){
-        return voidm
+        String action = evenement.getActionCommand();
+        if(action  == "Cyan"){
+            this.setBackground(Color.CYAN);
+        }
+        else if(action  == "Magenta"){
+            this.setBackground(Color.MAGENTA);
+        }
+        else if(action  == "Jaune"){
+            this.setBackground(Color.YELLOW);
+        }
     }
 }

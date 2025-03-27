@@ -11,6 +11,7 @@ public class Disque extends JComponent {
     }
     @Override
     protected void paintComponent(Graphics pinceau){
+        super.paintComponent(pinceau);
     	// obligatoire(recomander) : on crée un nouveau pinceau pour pouvoir le modifier plus tard
         // Pour ne pas melanger les pinceau
     	Graphics MonPinceau = pinceau.create();
