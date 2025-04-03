@@ -1,6 +1,6 @@
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class Volume extends JPanel implements MouseWheelListener{
     private int volumeValue = 5; //je linitialise a 5
@@ -18,7 +18,7 @@ public class Volume extends JPanel implements MouseWheelListener{
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g); //permet de netoyer la zone a dessiner
-        setBackground(Color.BLACK);
+        this.setBackground(Color.BLACK);
         for(int i=0; i < volume_max; i++){
             int x = 20 + i * (10 +size_cercle);
             int y = 10;
@@ -28,6 +28,7 @@ public class Volume extends JPanel implements MouseWheelListener{
         }
     }
 
+    @Override
     // Pas obliger de mettre un override car on ne recri pas du code
     public void mouseWheelMoved(MouseWheelEvent evenement){
         int nbclick = evenement.getWheelRotation(); 

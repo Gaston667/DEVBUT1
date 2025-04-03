@@ -1,13 +1,15 @@
-import  javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
+import  java.awt.event.*;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
-public class Playlist extends JPanel implements MouseWheelListener{
-    private String[] slected;
+public class Playlist extends JPanel implements MouseListener{
+    private JLabel[] listeLabels;
+    private  JLabel labaselectionne = null;
     // Constructeur
     public Playlist(){
         super();
-        this.addMouseWheelListener(this);
+        this.addMouseListener(this);
         // Ajoute de musiaue dans une liste
         String[] musiques = new String[20];
         musiques[0] = "Bohemian Rhapsody - Queen";
@@ -34,26 +36,68 @@ public class Playlist extends JPanel implements MouseWheelListener{
         // J'ai changé de layout pour que les jlabel soit colé au bord 
         GridLayout gestionnaire = new GridLayout(20, 0);
         this.setLayout(gestionnaire);
+
+        // Initialison du tableau
+        listeLabels =new JLabel[20];
+
         //Cration des Jlabel
-        for(String musique : musiques){
-            JLabel m=new JLabel(musique);
+        for (int i = 0; i < 20; i++) {
+            JLabel m=new JLabel(musiques[i]);
+            m.setBorder(new EmptyBorder(10, 5, 10, 5)); // top, left, bottom, right
+            m.setOpaque(true);
+            m.addMouseListener(this); // on ajoute a m un ecouteur(mouselistner qui this(le panel))
             this.add(m);
+            listeLabels[i] = m; // On garde le label en mémoire
         }
 
     }
     
-    //Le peintre
+    // Événements souris
     @Override
-    protected void paintComponent(Graphics g){
-        super.paintComponent(g); //permet de netoyer la zone a dessiner
-        
+    public void mouseClicked(MouseEvent e) {
+        Object source = e.getSource();
+
+        //for (Object elem : ) {
+            
+        //}
+
+        if(source instanceof JLabel){
+            JLabel clique = (JLabel) source; //on fait un cast
+            clique.setBackground(Color.LIGHT_GRAY);
+           labaselectionne = clique;
+        }
     }
 
-    // Pas obliger de mettre un override car on ne recri pas du code
-    public void mouseWheelMoved(MouseWheelEvent evenement){
-        if () {
-            
+    @Override
+    public void mouseEntered(MouseEvent e) {
+        Object source = e.getSource();
+        if(source instanceof JLabel){
+            JLabel survole = (JLabel) source; //on fait un cast
+            if(survole != labaselectionne){
+                survole.setBackground(Color.CYAN);
+            }
         }
-        repaint(); // je repaint
     }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        Object source = e.getSource();
+        if(source instanceof JLabel){
+            JLabel survols = (JLabel) source; //on fait un cast
+            if(survols != labaselectionne){
+                survols.setBackground(Color.WHITE);
+            }
+        }
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        // rien à faire ici pour l'instant
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        // rien à faire ici pour l'instant
+    }
+
 }
