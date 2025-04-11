@@ -45,7 +45,7 @@ public class Playlist extends JPanel implements MouseListener{
             JLabel m=new JLabel(musiques[i]);
             m.setBorder(new EmptyBorder(10, 5, 10, 5)); // top, left, bottom, right
             m.setOpaque(true);
-            m.addMouseListener(this); // on ajoute a m un ecouteur(mouselistner qui this(le panel))
+            m.addMouseListener(this); // on ajoute a m un ecouteur( de type mouselistner qui est this(le panel))
             this.add(m);
             listeLabels[i] = m; // On garde le label en mémoire
         }
@@ -64,7 +64,7 @@ public class Playlist extends JPanel implements MouseListener{
         if(source instanceof JLabel){
             JLabel clique = (JLabel) source; //on fait un cast
             clique.setBackground(Color.LIGHT_GRAY);
-           labaselectionne = clique;
+            labaselectionne = clique;
         }
     }
 
