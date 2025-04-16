@@ -1,3 +1,4 @@
+package TP.Image13;
 import java.io.*;
 import javax.swing.*;
 import java.awt.*;
@@ -19,26 +20,23 @@ public class Image extends JComponent{
         try {
             FileInputStream fis= new FileInputStream(file);
             DataInputStream dis= new DataInputStream(fis);
-            try {
-                // j'initialise les couleur pixel par pixel de mon image
-                for (int i = 0; i < h; i++) {
-                    for (int j = 0; j < w; j++) {
-                        m=0;
-                        while (m < 3) {
-                            r=dis.read();
-                            g=dis.read();
-                            n += n<<8;
-                            m++;
-                        }
-                        
+            
+            // j'initialise les couleur pixel par pixel de mon image
+            for (int i = 0; i < h; i++) {
+                for (int j = 0; j < w; j++) {
+                    try {
+                        r=dis.read();
+                        g=dis.read();
+                        b=dis.read();
+                        n = r+(g<<8)+(b<<16);
+                        //System.out.println(n);
+                        this.bimg.setRGB(j, i, n);
+                    } catch (IOException e) {
+                        System.out.println("Erreur de lecture");
                     }
-                    this.bimg.setRGB(i, j, n);
-
                 }
-
-            } catch (IOException e) {
-                System.out.println("Erreur de lecture");
             }
+               
             try {
                 dis.close();
             } catch (IOException e) {
@@ -47,9 +45,7 @@ public class Image extends JComponent{
                         
         } catch (FileNotFoundException e) {
             System.out.println("Erreur d'ouverture du fichier "+file+".");
-        }        
-
-        
+        }      
         
     }
 
