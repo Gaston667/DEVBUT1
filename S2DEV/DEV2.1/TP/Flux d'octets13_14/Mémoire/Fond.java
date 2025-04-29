@@ -5,7 +5,7 @@ import java.io.*;
 
 public class Fond extends JPanel implements ActionListener {
     String file = "couleur.bin";
-    char c = 'w';
+    int c = 0;
     public Fond(){
         super();
         JButton cyan =new JButton("Cyan");
@@ -22,9 +22,19 @@ public class Fond extends JPanel implements ActionListener {
             DataInputStream dis= new DataInputStream(fis);
 
             try{
-                c = dis.readChar();
+                c = dis.readInt();
+                if (c == 1) {
+                    this.setBackground(Color.CYAN);   
+                }else if (c ==2) {
+                    this.setBackground(Color.MAGENTA);   
+                }else if (c == 3) {
+                    this.setBackground(Color.YELLOW);
+                }else{
+                    this.setBackground(Color.WHITE);
+                }
             }catch (IOException e) {
                 System.out.println("Erreur de lecture");
+                this.setBackground(Color.WHITE);
             }
 
             try {
@@ -35,9 +45,8 @@ public class Fond extends JPanel implements ActionListener {
                         
         } catch (FileNotFoundException e) {
             this.setBackground(Color.WHITE);
-        }        
-
-        
+            System.out.println("fichier pas trouver");
+        }                
     }
 
     public void actionPerformed(ActionEvent evenement){
@@ -48,20 +57,21 @@ public class Fond extends JPanel implements ActionListener {
             try{
                 if(evenement.getActionCommand().equals("Cyan")) {
                     this.setBackground(Color.CYAN);
+                    dos.writeInt(1);;
                 }
                 if(evenement.getActionCommand().equals("Magenta")) {
                     this.setBackground(Color.MAGENTA);
-                    dos.writeChar();
+                    dos.writeInt(2);;
                 } 
                 if(evenement.getActionCommand().equals("Jaune")) {
                     this.setBackground(Color.YELLOW);
+                    dos.writeInt(3);;
                 }
             }catch (IOException e) {
                 System.out.println("Erreur de lecture");
             }
-
             try {
-                dis.close();
+                dos.close();
             } catch (IOException e) {
                 System.out.println("Erreur de femeture");
             }
