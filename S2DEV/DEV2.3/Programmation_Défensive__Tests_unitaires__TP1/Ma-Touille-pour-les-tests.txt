@@ -1,0 +1,3 @@
+On remarque qu'en utilisant des execption le reste du codes s'execute kmm, mais avec l'option -ea 
+qui active les assertion on constate que quand une assertion n'est pas verifier le reste du code s'execute pas 
+on reste bloquer.
