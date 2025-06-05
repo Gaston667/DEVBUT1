@@ -1,29 +1,59 @@
+import java.io.Serializable;
 import java.awt.*;
-import javax.swing.*;
+public class Plateau implements Serializable {
 
-public class Plateau{
-    public static void main(String[] args){
-        //Je cree la fenetre et je definit son layout
-        JFrame window =new JFrame();
-        GridLayout change_layout = new GridLayout(10, 10);
-        window.setLayout(change_layout);
+    private static final int TAILLE = 10;
 
+    private Case[][] cases;
+    private Vehicule vehicule;
 
-        // On configure la fenetre
-		window.setSize(400, 400);
-    	window.setLocation(300, 200);
-    	window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-
-        //Je creer mes composants carre
-        for (int i = 0; i < 100; i++) {
-            Case mon_carreBleu =new Case();
-            mon_carreBleu.setBackground(Color.BLUE);
-            window.add(mon_carreBleu);
+    public Plateau(){
+        cases =new Case[TAILLE][TAILLE];
+        for (int i = 0; i < cases.length; i++) {
+            for (int j = 0; j < cases.length; j++) {
+                cases[i][j] = new Case(i, j)
+            }
         }
-       
-        // Je rend la fenetre visible
-        window.setVisible(true);
-
+        vehicule =new Vehicule(0,0);
+        mettreAJourAffichage();
     }
+
+    public Case getCase(int x, int y){
+        x = (x + TAILLE)%TAILLE;
+        y = (y + TAILLE)%TAILLE;
+        return cases[y][x];
+    }
+
+    public Vehicule getVehicule(){
+        return vehicule;
+    }
+
+    public void daplacerVehicule(int x, int y){
+        vehicule.seDeplacerVers((x + TAILLE)%TAILLE, (y + TAILLE)%TAILLE);
+        this.mettreAJourAffichage();
+    }
+
+    public void mettreAJourAffichage(){
+        for (int i = 0; i < cases.length; i++) {
+            for (int j = 0; j < cases.length; j++) {
+                cases[i][j].setTrace(false);
+                cases[i][j].setVehicule(false);
+            }
+        }
+
+        // Marquer le vehicule
+        Point pos = vehicule.getPosition();
+        getCase(pos.x, pox.y).setVehicule(true);
+
+        // Marquage de la trainée 
+        for (Point p : vehicule.getTrace()) {
+            getCase(p.x, p.y).setTrace(true);
+        }
+    }
+
+    public int getTAILLE() {
+        return TAILLE;
+    }
+
+
 }

@@ -3,9 +3,9 @@ import java.awt.image.*;
 import javax.swing.*;
 import java.awt.*;
 public class Image extends JComponent{
-    private BufferedImage bimg;
-    private int largeur;
-    private int hauteur;
+    public BufferedImage bimg;
+    public int largeur;
+    public int hauteur;
     private int nbCouleur; 
     private int nbCharParCouleur;
     public Image(String image){
@@ -51,13 +51,19 @@ public class Image extends JComponent{
                     System.out.println(CharArray[i]+" = "+rgbArray[i]);
                 }
 
-                for (int i = 0; i < largeur; i++) {
-                    for (int j = 0; j < hauteur; j++) {
-                        line = br.readLine();
-                        System.out.println(Image.charValue(line.charAt(j), CharArray, rgbArray));
-                        //this.bimg.setRGB(j, i, n);
+                line = br.readLine();
+                for (int i = 1; i < hauteur; i++) {
+                    line = br.readLine();
+                    System.out.println(line);
+                    for (int j = 0; j < largeur; j++) {
+                        //System.out.println(Image.charValue(line.charAt(i), CharArray, rgbArray));
+                        this.bimg.setRGB(j, i, Image.charValue(line.charAt(j), CharArray, rgbArray));
+                        this.bimg = Image.tailleAugment(bimg, hauteur*2, largeur*2);
                     }
                 }
+
+                // pour dipluquer
+
             } catch (IOException e) {
                 System.out.println("Erreur de Lecture");
             }
@@ -88,10 +94,21 @@ public class Image extends JComponent{
     }
 
     public static int charValue(char c, char[] tabc, int[] tabrgb){
+        int res=0;
         for (int i = 0; i < tabc.length; i++) {
             if (c == tabc[i]) {
-                return i;
+                res = tabrgb[i];
             }
-        }
+        }   
+        return res;    
     }
-} 
+
+    public static BufferedImage tailleAugment(BufferedImage buf, int hauteur_cible, int largeur_cilbe){
+        BufferedImage newimage =new BufferedImage(largeur_cilbe, hauteur_cible, BufferedImage.TYPE_INT_RGB); 
+        Graphics2D g= newimage.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(buf, 0, 0, largeur_cilbe, hauteur_cible, null);
+        g.dispose();
+        return newimage;
+    }
+}

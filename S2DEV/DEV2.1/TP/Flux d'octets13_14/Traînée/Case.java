@@ -1,55 +1,69 @@
-import javax.swing.*;
-import java.awt.*;
-import java.io.*;
-import  java.awt.event.*;
+import java.io.Serializable;
+
+
+public class Case implements Serializable{    
+
+    private int x;
+    private int y;
+    private boolean isVehicule;
+    private boolean isTrace;
 
 
 
-public class Case extends JButton implements MouseListener{    
+    public Case(int x, int y){
+        this.x = x;
+        this.y = y;
+        this.isVehicule = false;
+        this.isTrace = false;
+    }   
 
-    public Case(){
-        super();  
+    public int getX(){
+        return this.x;
+    }
+
+    public int getY(){
+        return this.y;
+    }
+
+    public boolean isTrace(){
+        return this.isTrace;
+    }
+
+    public boolean isVehicule(){
+        return this.isVehicule;
+    }
+
+    public void setTrace(boolean trace){
+        this.isTrace = trace;
+    }
+    public void setVehicule(boolean vehicule){
+        this.isVehicule = vehicule;
+    }       
+}
+
+
+
+
+/*
+    super();  
         //this.setPreferredSize(new Dimension(40, 40));
         this.setBackground(Color.BLUE);
         //this.setBorderPainted(false);
-    }   
-    
-    // Événements souris
+
+// Événements souris
     @Override
-    public void mouseClicked(MouseEvent e) {
-        Object source = e.getSource();
-
-        //for (Object elem : ) {
-            
-        //}
-
-        if(source instanceof JLabel){
-            JLabel clique = (JLabel) source; //on fait un cast
-            clique.setBackground(Color.LIGHT_GRAY);
-            labaselectionne = clique;
-        }
+    public void mouseClicked(MouseEvent e) {  
+        Object src = e.getSource();
+        Case c = (Case) src;
+        c.setBackground(Color.RED);
     }
 
     @Override
     public void mouseEntered(MouseEvent e) {
-        Object source = e.getSource();
-        if(source instanceof JLabel){
-            JLabel survole = (JLabel) source; //on fait un cast
-            if(survole != labaselectionne){
-                survole.setBackground(Color.CYAN);
-            }
-        }
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
-        Object source = e.getSource();
-        if(source instanceof JLabel){
-            JLabel survols = (JLabel) source; //on fait un cast
-            if(survols != labaselectionne){
-                survols.setBackground(Color.WHITE);
-            }
-        }
     }
 
     @Override
@@ -60,7 +74,4 @@ public class Case extends JButton implements MouseListener{
     @Override
     public void mouseReleased(MouseEvent e) {
         // rien à faire ici pour l'instant
-    }
-    
-                
-}
+    }    */
