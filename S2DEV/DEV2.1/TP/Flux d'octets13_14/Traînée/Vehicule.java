@@ -1,3 +1,4 @@
+import java.awt.List;
 import java.awt.Point;
 import java.util.LinkedList;
 
@@ -15,8 +16,10 @@ public class Vehicule {
 
     }
 
-    public int getPosition(){
-
+    public Point getPosition(){
+        return this.position;
     }
+
+    public List<Point> getTrace
     
 }
