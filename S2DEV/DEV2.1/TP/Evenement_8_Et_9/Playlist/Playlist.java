@@ -57,9 +57,11 @@ public class Playlist extends JPanel implements MouseListener{
     public void mouseClicked(MouseEvent e) {
         Object source = e.getSource();
 
-        //for (Object elem : ) {
-            
-        //}
+        for (JLabel elem : listeLabels) {
+            if(elem != source){
+                elem.setBackground(Color.WHITE);
+            }
+        }
 
         if(source instanceof JLabel){
             JLabel clique = (JLabel) source; //on fait un cast

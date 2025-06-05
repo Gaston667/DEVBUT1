@@ -1,11 +1,15 @@
-import javax.swing.JFrame;
-
 public class Metrique{
-	// 21 cm de largeur pour 29,7cm de hauteur, 
-	//en pouce : 8,27 x 11,69 pouces et en millimètre : 297 x 210 mm.
 	public static void main(String[] args) {
+		DeriPaper feuille = new DeriPaper();
 		
+		System.out.println("Dimensions de la feuille A4 (en mm) :");
+        System.out.println("Largeur : " + feuille.getMetricWidth() + " mm");
+        System.out.println("Hauteur : " + feuille.getMetricHeight() + " mm");
 
-
+        System.out.println("\nZone imprimable (en mm) :");
+        System.out.println("X : " + feuille.getMetricImageableX() + " mm");
+        System.out.println("Y : " + feuille.getMetricImageableY() + " mm");
+        System.out.println("Largeur : " + feuille.getMetricImageableWidth() + " mm");
+        System.out.println("Hauteur : " + feuille.getMetricImageableHeight() + " mm");
 	}
 }
