@@ -101,3 +101,5 @@ close()	Ferme le flux	Tous les Writer
 newLine()	Écrit une fin de ligne (\n ou \r\n selon l'OS)	BufferedWriter uniquement
 print(...) / println(...)	Méthodes équivalentes à System.out.print	PrintWriter
 format(String fmt, Object...)	Formatage de texte	PrintWriter
+
+

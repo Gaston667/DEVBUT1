@@ -1,0 +1,25 @@
+import java.awt.event.*;
+import javax.swing.*;
+
+public class FermeApresTroisClics extends WindowAdapter {
+
+    private int clics = 0;
+    private JFrame fenetre;
+
+    public FermeApresTroisClics(JFrame fenetre) {
+        this.fenetre = fenetre;
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        clics++;
+        if (clics >= 3) {
+            fenetre.dispose(); // Ferme réellement la fenêtre
+        } else {
+            JOptionPane.showMessageDialog(fenetre,
+                "Essaie encore ! (" + clics + " clic(s) sur 3)",
+                "Acharnement",
+                JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+}
