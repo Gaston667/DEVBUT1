@@ -1,0 +1,42 @@
+Niveau 1 – Bases des flux de caractères
+1. Lire un fichier texte caractère par caractère
+
+    Lis un fichier texte (input.txt) caractère par caractère et affiche le contenu à l’écran.
+
+    Utilise : FileReader
+
+    Compétence : Boucle while avec read()
+
+2. Écrire une phrase dans un fichier texte
+
+    Demande une phrase à l’utilisateur et écris-la dans un fichier output.txt.
+
+    Utilise : FileWriter
+
+    Compétence : Écriture simple avec write()
+
+3. Lire un fichier ligne par ligne avec buffer
+
+    Lis un fichier ligne par ligne et affiche chaque ligne précédée de son numéro.
+
+    Utilise : BufferedReader
+
+    Compétence : readLine()
+
+4. Copier un fichier texte (caractère par caractère)
+
+    Crée un programme qui copie le fichier source.txt dans copie.txt.
+
+    Utilise : FileReader et FileWriter
+
+    Compétence : Lecture et écriture caractère par caractère.
+
+🟡 Niveau 2 – Flux d’octets
+
+5. Lire un fichier binaire octet par octet
+
+    Lis un fichier .jpg ou .exe et compte combien d’octets il contient.
+
+    Utilise : FileInputStream
+
+    Compétence : read() avec un compteur.

@@ -20,6 +20,6 @@ public class Vehicule {
         return this.position;
     }
 
-    public List<Point> getTrace
+    public List<Point> getTrace(){}
     
 }
