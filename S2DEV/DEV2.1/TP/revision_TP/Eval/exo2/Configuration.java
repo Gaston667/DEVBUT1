@@ -1,3 +1,4 @@
+package revision_TP.Eval.exo2;
 public class Configuration {
     private char[][] grille;
 

@@ -1,0 +1,103 @@
+Flux de character en lecture
+
+                         (Destination directe)
+                      ┌──────────────────────────────┐
+                      │         FileReader           │ ← lire depuis un fichier texte
+                      │     CharArrayReader          │ ← lire depuis un tableau de char
+                      │       StringReader           │ ← lire depuis une String
+                      │       PipedReader            │ ← lire d’un autre thread
+                      │    InputStreamReader         │ ← convertir un InputStream (octets) en caractères
+                      └──────────────────────────────┘
+                              Méthodes utiles :
+                              - int read()
+                              - int read(char[])
+                              - int read(char[], off, len)
+                              - boolean ready()
+                              - void close()
+
+                                 ↓
+                          [enrobé par]
+                                 ↓
+
+                      ┌──────────────────────────────┐
+                      │       BufferedReader         │ ← lecture optimisée (buffer)
+                      │                              │   + lecture par ligne
+                      │       PushbackReader         │ ← permet de remettre des caractères dans le flux
+                      │        FilterReader          │ ← classe abstraite pour créer ses propres filtres
+                      └──────────────────────────────┘
+                              Méthodes utiles :
+                              - String readLine()        ← BufferedReader
+                              - void mark(int)           ← BufferedReader, PushbackReader
+                              - void reset()
+                              - void unread(int|char[])  ← PushbackReader uniquement
+                              - boolean markSupported()
+                              - void close()
+
+Détail des méthodes importantes:
+
+int read()	Lit un caractère (code int), ou -1 si fin	Tous les Reader
+int read(char[] buffer)	Remplit un tableau de char	Tous les Reader
+int read(char[], off, len)	Lit une portion du flux dans un buffer	Tous les Reader
+String readLine()	Lit une ligne complète (jusqu’à \n)	BufferedReader uniquement
+boolean ready()	Vérifie si le flux est prêt à être lu (sans bloquer)	Reader, BufferedReader
+void close()	Ferme le flux	Tous les Reader
+void mark(int readAheadLimit)	Marque une position dans le flux (pour revenir plus tard avec reset())	BufferedReader, PushbackReader
+void reset()	Revient à la marque	Si markSupported() = true
+
+boolean markSupported()	Teste si la méthode mark() est supportée	BufferedReader, PushbackReader
+`void unread(int	char[])`	Replace des caractères dans le flux à relire
+
+
+
+
+
+
+
+                         (Destination directe)
+                      ┌──────────────────────────────┐
+                      │         FileWriter           │ ← écrit dans un fichier texte
+                      │      CharArrayWriter         │ ← écrit dans un tableau de caractères
+                      │        StringWriter          │ ← écrit dans une String (via StringBuffer)
+                      │        PipedWriter           │ ← envoie vers un autre thread
+                      │    OutputStreamWriter        │ ← convertit des octets en caractères
+                      └──────────────────────────────┘
+                              Méthodes utiles :
+                              - void write(int c)
+                              - void write(char[])
+                              - void write(String)
+                              - void write(char[], off, len)
+                              - void write(String, off, len)
+                              - void flush()
+                              - void close()
+
+                                 ↓
+                          [enrobé par]
+                                 ↓
+
+                      ┌──────────────────────────────┐
+                      │       BufferedWriter         │ ← bufferise l’écriture
+                      │        PrintWriter           │ ← ajout de méthodes pratiques (print/println/format)
+                      │        FilterWriter          │ ← abstraite pour créer des filtres personnalisés
+                      └──────────────────────────────┘
+                              Méthodes utiles :
+                              - void newLine()            ← `BufferedWriter`
+                              - void print(...)           ← `PrintWriter`
+                              - void println(...)         ← `PrintWriter`
+                              - void format(...)          ← `PrintWriter`
+                              - void flush()
+                              - void close()
+
+
+
+Détail des méthodes importantes
+Méthode	Description	Présente dans
+write(int c)	Écrit un seul caractère	Tous les Writer
+write(char[] cbuf)	Écrit un tableau de caractères	Tous les Writer
+write(String str)	Écrit une chaîne de caractères	Tous les Writer
+write(char[] cbuf, off, len)	Écrit une portion du tableau	Tous les Writer
+write(String str, off, len)	Écrit une portion de la chaîne	Tous les Writer
+flush()	Vide le buffer vers la destination	Tous les Writer
+close()	Ferme le flux	Tous les Writer
+newLine()	Écrit une fin de ligne (\n ou \r\n selon l'OS)	BufferedWriter uniquement
+print(...) / println(...)	Méthodes équivalentes à System.out.print	PrintWriter
+format(String fmt, Object...)	Formatage de texte	PrintWriter

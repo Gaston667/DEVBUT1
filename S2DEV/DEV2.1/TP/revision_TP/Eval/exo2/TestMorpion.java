@@ -1,3 +1,4 @@
+package revision_TP.Eval.exo2;
 public class TestMorpion {
 
     // Possible source d'erreur si ya un import d'un truc de configuration
